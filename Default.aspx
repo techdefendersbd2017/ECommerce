@@ -54,7 +54,7 @@
       <ItemTemplate>
         <div class="col-6 col-md-3"><div class="card h-100">
           <img class="card-img-top product-img" src='<%#: ResolveUrl("~/Uploads/Products/" + Eval("ImagePath")) %>' alt="" />
-          <div class="card-body"><h6><%#: Eval("ProductName") %></h6><strong class="price">৳<%#: Eval("SalePrice") %></strong><a class="btn btn-success w-100 mt-2" href='<%# ResolveUrl("~/Shop/Order.aspx?v=" + Eval("VariantID")) %>'>অর্ডার করুন</a></div>
+          <div class="card-body"><h6><%#: Eval("ProductName") %></h6><a href='<%# ResolveUrl("~/Shop/Details.aspx?v=" + Eval("VariantID")) %>'>বিস্তারিত দেখুন</a><br /><strong class="price">৳<%#: Eval("SalePrice") %></strong><a class="btn btn-success w-100 mt-2" href='<%# ResolveUrl("~/Shop/Order.aspx?v=" + Eval("VariantID")) %>'>অর্ডার করুন</a></div>
         </div></div>
       </ItemTemplate>
     </asp:Repeater>

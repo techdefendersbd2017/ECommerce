@@ -16,6 +16,7 @@
 <asp:BoundField DataField="SalePrice" HeaderText="দাম" />
 <asp:BoundField DataField="StockQty" HeaderText="Stock" />
 <asp:BoundField DataField="Status" HeaderText="অবস্থা" />
+<asp:HyperLinkField Text="বিস্তারিত ও Gallery" DataNavigateUrlFields="ProductID" DataNavigateUrlFormatString="~/Seller/ProductEdit.aspx?id={0}" />
 </Columns>
 </asp:GridView>
 </div>

@@ -26,6 +26,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Seller\ProductEdit.aspx.cs"><DependentUpon>ProductEdit.aspx</DependentUpon></Compile>
+    <Compile Include="Seller\ProductEdit.aspx.designer.cs"><DependentUpon>ProductEdit.aspx</DependentUpon></Compile>
+    <Compile Include="Shop\Details.aspx.cs"><DependentUpon>Details.aspx</DependentUpon></Compile>
+    <Compile Include="Shop\Details.aspx.designer.cs"><DependentUpon>Details.aspx</DependentUpon></Compile>
     <Compile Include="Shop\Invoice.aspx.cs"><DependentUpon>Invoice.aspx</DependentUpon></Compile>
     <Compile Include="Shop\Invoice.aspx.designer.cs"><DependentUpon>Invoice.aspx</DependentUpon></Compile>
     <Compile Include="Shop\Order.aspx.cs"><DependentUpon>Order.aspx</DependentUpon></Compile>
@@ -73,6 +77,8 @@
     <Compile Include="Site.Master.designer.cs"><DependentUpon>Site.Master</DependentUpon></Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Seller\ProductEdit.aspx" />
+    <Content Include="Shop\Details.aspx" />
     <Content Include="Shop\Invoice.aspx" />
     <Content Include="Shop\Order.aspx" />
     <Content Include="Admin\List.aspx" />

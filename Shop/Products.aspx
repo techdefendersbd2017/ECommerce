@@ -8,7 +8,7 @@
 <ItemTemplate>
 <div class="col-6 col-md-3"><div class="card h-100">
 <img class="card-img-top" style="height:160px;object-fit:contain" src='<%#: ResolveUrl("~/Uploads/Products/" + Eval("ImagePath")) %>' alt="" />
-<div class="card-body"><h6><%#: Eval("ProductName") %></h6><p class="small"><%#: Eval("Description") %></p><strong>৳<%#: Eval("SalePrice") %></strong><br />
+<div class="card-body"><h6><%#: Eval("ProductName") %></h6><a href='<%# ResolveUrl("~/Shop/Details.aspx?v=" + Eval("VariantID")) %>'>বিস্তারিত দেখুন</a><p class="small"><%#: Eval("Description") %></p><strong>৳<%#: Eval("SalePrice") %></strong><br />
 <asp:LinkButton runat="server" Visible='<%# User.IsInRole("Customer") %>' CssClass="btn btn-sm btn-primary mt-2" CommandArgument='<%# Eval("VariantID") %>' Enabled='<%# (int)Eval("StockQty") > 0 %>'>Cart-এ নিন</asp:LinkButton>
 <asp:PlaceHolder runat="server" Visible='<%# !User.IsInRole("Customer") %>'><a class="btn btn-success w-100 mt-2" href='<%# ResolveUrl("~/Shop/Order.aspx?v=" + Eval("VariantID")) %>'>অর্ডার করুন</a></asp:PlaceHolder>
 </div></div></div>
