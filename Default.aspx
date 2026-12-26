@@ -1,6 +1,22 @@
 ﻿<%@ Page Title="Home" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="ECommerce._Default" %>
 <asp:Content ContentPlaceHolderID="Main" runat="server">
-  <div class="hero">
+  <asp:PlaceHolder ID="phBanner" runat="server" Visible="false">
+    <div id="homeBanner" class="carousel slide mb-4" data-bs-ride="carousel">
+      <div class="carousel-inner rounded-4">
+        <asp:Repeater ID="rptBanners" runat="server">
+          <ItemTemplate>
+            <div class='carousel-item <%# Container.ItemIndex == 0 ? "active" : "" %>'>
+              <a <%# HrefAttribute(Eval("LinkUrl")) %>><img class="d-block w-100 banner-img" src='<%#: ResolveUrl("~/Uploads/Banners/" + Eval("ImagePath")) %>' alt='<%#: Eval("Title") %>' /></a>
+            </div>
+          </ItemTemplate>
+        </asp:Repeater>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#homeBanner" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">আগের</span></button>
+      <button class="carousel-control-next" type="button" data-bs-target="#homeBanner" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">পরের</span></button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </asp:PlaceHolder>
+  <div class="hero" id="divHero" runat="server">
     <h1>সহজে কিনুন, সহজে বিক্রি করুন</h1>
     <p>Cash on Delivery সুবিধায় ঘরে বসে কেনাকাটা করুন।</p>
     <a class="btn btn-light me-2" runat="server" href="~/Shop/Products.aspx">কেনাকাটা করুন</a>
@@ -9,6 +25,7 @@
   <h4 class="section">মেনু</h4>
   <asp:PlaceHolder ID="phAdmin" runat="server">
     <div class="row g-3 mt-1">
+      <div class="col-6 col-md-3"><a class="stat d-block h-100 text-decoration-none text-dark fw-bold" href='<%= ResolveUrl("~/Admin/Banners.aspx") %>'>ব্যানার আপলোড</a></div>
       <div class="col-6 col-md-3"><a class="stat d-block h-100 text-decoration-none text-dark fw-bold" href='<%= ResolveUrl("~/Admin/Sellers.aspx") %>'>Seller অনুমোদন</a></div>
       <div class="col-6 col-md-3"><a class="stat d-block h-100 text-decoration-none text-dark fw-bold" href='<%= ResolveUrl("~/Admin/Products.aspx") %>'>পণ্য অনুমোদন</a></div>
       <div class="col-6 col-md-3"><a class="stat d-block h-100 text-decoration-none text-dark fw-bold" href='<%= ResolveUrl("~/Admin/List.aspx?type=orders") %>'>সব Order</a></div>

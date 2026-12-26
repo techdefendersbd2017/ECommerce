@@ -2,6 +2,9 @@
 {
     public partial class _Default
     {
+        protected global::System.Web.UI.WebControls.PlaceHolder phBanner;
+        protected global::System.Web.UI.WebControls.Repeater rptBanners;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divHero;
         protected global::System.Web.UI.WebControls.PlaceHolder phAdmin;
         protected global::System.Web.UI.WebControls.PlaceHolder phSeller;
         protected global::System.Web.UI.WebControls.PlaceHolder phCustomer;

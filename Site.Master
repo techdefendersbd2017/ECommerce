@@ -18,7 +18,7 @@
         <a class="text-white" href='<%= ResolveUrl("~/Shop/Products.aspx") %>'>পণ্য</a>
         <% if (Context.User.IsInRole("Customer")) { %><a class="text-white" href='<%= ResolveUrl("~/Shop/Cart.aspx") %>'>Cart</a> <a class="text-white" href='<%= ResolveUrl("~/Account/MyOrders.aspx") %>'>আমার Order</a><% } %>
         <% if (Context.User.IsInRole("Seller")) { %><a class="text-white" href='<%= ResolveUrl("~/Seller/Products.aspx") %>'>আমার পণ্য</a> <a class="text-white" href='<%= ResolveUrl("~/Seller/Orders.aspx") %>'>আমার বিক্রি</a><% } %>
-        <% if (Context.User.IsInRole("Admin") || Context.User.IsInRole("SuperAdmin")) { %><a class="text-white" href='<%= ResolveUrl("~/Admin/Products.aspx") %>'>পণ্য অনুমোদন</a><% } %>
+        <% if (Context.User.IsInRole("Admin") || Context.User.IsInRole("SuperAdmin")) { %><a class="text-white" href='<%= ResolveUrl("~/Admin/Products.aspx") %>'>পণ্য অনুমোদন</a> <a class="text-white" href='<%= ResolveUrl("~/Admin/Banners.aspx") %>'>ব্যানার</a><% } %>
         <% if (Context.User.IsInRole("Seller")) { %><a class="text-white" href='<%= ResolveUrl("~/Seller/Default.aspx") %>'>আমার দোকান</a><% } %>
         <% if (Context.User.IsInRole("Admin") || Context.User.IsInRole("SuperAdmin")) { %><a class="text-white" href='<%= ResolveUrl("~/Admin/Sellers.aspx") %>'>Seller অনুমোদন</a><% } %>
         <asp:PlaceHolder ID="phGuest" runat="server">

@@ -23,6 +23,14 @@ namespace ECommerce
             return ResolveUrl(url);
         }
 
+        protected string HrefAttribute(object value)
+        {
+            string link = value as string;
+            if (string.IsNullOrEmpty(link)) return "";
+            if (link.StartsWith("~/")) link = ResolveUrl(link);
+            return "href=\"" + System.Web.HttpUtility.HtmlAttributeEncode(link) + "\"";
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             phDashboard.Visible = User.Identity.IsAuthenticated;
@@ -35,6 +43,14 @@ namespace ECommerce
             {
                 rptStats.DataSource = ShopRepository.Query("dbo.usp_Dashboard_Get", "@UserID", int.Parse(User.Identity.Name));
                 rptStats.DataBind();
+            }
+            DataTable banners = ShopRepository.Query("dbo.usp_Banner_List", "@ActiveOnly", true);
+            if (banners.Rows.Count > 0)
+            {
+                phBanner.Visible = true;
+                divHero.Visible = false;
+                rptBanners.DataSource = banners;
+                rptBanners.DataBind();
             }
             DataTable products = ShopRepository.Query("dbo.usp_Shop_ProductSearch", "@Q", "");
             lblEmpty.Visible = products.Rows.Count == 0;

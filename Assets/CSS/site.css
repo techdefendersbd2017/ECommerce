@@ -10,3 +10,4 @@
 .stat strong { font-size: 1.7rem; }
 .product-img { height: 170px; object-fit: contain; padding: 8px; }
 .price { color: #198754; font-size: 1.15rem; }
+.banner-img { aspect-ratio: 3 / 1; object-fit: cover; }
