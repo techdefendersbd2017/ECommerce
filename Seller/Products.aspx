@@ -6,7 +6,9 @@
 <asp:DropDownList ID="ddlCategory" runat="server" CssClass="form-select mb-2" DataValueField="CategoryID" DataTextField="CategoryName" />
 <asp:TextBox ID="txtPrice" runat="server" CssClass="form-control mb-2" placeholder="দাম" TextMode="Number" />
 <asp:TextBox ID="txtQty" runat="server" CssClass="form-control mb-2" placeholder="Stock" TextMode="Number" />
-<asp:TextBox ID="txtDescription" runat="server" CssClass="form-control mb-2" placeholder="বিবরণ" TextMode="MultiLine" />
+<asp:TextBox ID="txtDescription" runat="server" CssClass="form-control mb-2" placeholder="বিবরণ (Description)" TextMode="MultiLine" Rows="4" MaxLength="4000" />
+<asp:TextBox ID="txtSpecification" runat="server" CssClass="form-control mb-2" placeholder="Specification" TextMode="MultiLine" Rows="4" MaxLength="4000" />
+<asp:TextBox ID="txtWarranty" runat="server" CssClass="form-control mb-2" placeholder="Warranty (যেমন: ১ বছরের ওয়ারেন্টি)" MaxLength="500" />
 <asp:FileUpload ID="fuImage" runat="server" CssClass="form-control mb-2" />
 <asp:Button ID="btnSave" runat="server" Text="পণ্য জমা দিন" CssClass="btn btn-success mb-3" OnClick="btnSave_Click" />
 <div class="table-responsive">

@@ -32,6 +32,11 @@ namespace ECommerce.Seller
                 lblMessage.Text = "নাম, দাম ও stock সঠিকভাবে দিন।";
                 return;
             }
+            if (txtDescription.Text.Length > 4000 || txtSpecification.Text.Length > 4000 || txtWarranty.Text.Length > 500)
+            {
+                lblMessage.Text = "লেখা বেশি বড় হয়েছে।";
+                return;
+            }
             string ext = Path.GetExtension(fuImage.FileName).ToLowerInvariant();
             byte[] data = fuImage.FileBytes;
             bool jpg = (ext == ".jpg" || ext == ".jpeg") && data.Length > 3 && data[0] == 0xFF && data[1] == 0xD8;
@@ -47,7 +52,8 @@ namespace ECommerce.Seller
             File.WriteAllBytes(path, data);
             string error = ShopService.Run("dbo.usp_Product_Save", "@UserID", UserId, "@Name", name,
                 "@CategoryID", int.Parse(ddlCategory.SelectedValue), "@Price", price, "@Qty", qty,
-                "@Description", txtDescription.Text.Trim(), "@Image", file);
+                "@Description", txtDescription.Text.Trim(), "@Image", file,
+                "@Specification", txtSpecification.Text.Trim(), "@Warranty", txtWarranty.Text.Trim());
             if (error != null) File.Delete(path);
             lblMessage.Text = error ?? "জমা হয়েছে। Admin অনুমোদন করলে দেখা যাবে।";
             Bind();
